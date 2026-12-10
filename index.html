@@ -178,21 +178,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </table></div>
 </div></section>
 
-<!-- OWNER: the check-in wording is on your 12-30 review. -->
-<section id="checkin"><div class="wrap two">
-  <div>
-    <h2>What good-miner reports</h2>
-    <p class="sub">An anonymous check-in, and one word to turn it off.</p>
-    <p>At the start of a run, then about once an hour, and when it stops, good-miner sends an anonymous report to schedule.good-miner.com: a random tag made on this machine (not tied to you or your hardware), the version, the operating system, CPU and GPU models, the CPU's cores, threads, L3 cache, instruction-set level, features and clock, the coin, algorithm, pool host and port, hashrate, share counts, restarts and error counts.</p>
-    <p>Never your wallet, worker name, password, hostname or files. The server sees your IP address and does not store it; it records the country your connection comes from, never your address.</p>
-  </div>
-  <pre><span class="c"># stop the check-in on this machine</span>
-<span class="p">$</span> good-miner-cli config set telemetry off
-
-<span class="c"># turn it back on</span>
-<span class="p">$</span> good-miner-cli config clear telemetry</pre>
-</div></section>
-
 <section id="platforms"><div class="wrap">
   <h2>Where it runs</h2>
   <p class="sub">One 64-bit x86 program for each system. It runs on any x86-64 CPU and uses AVX2 and AVX-512 where the CPU has them.</p>
