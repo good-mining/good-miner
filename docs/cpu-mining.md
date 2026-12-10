@@ -3,14 +3,18 @@
 RandomX coins (Monero and its relatives), GhostRider, Yespower and a few others mine on the CPU.
 
 ```text
-./good-miner-cli mine xmr wallet <your address>          # all threads but one
+./good-miner-cli mine xmr wallet <your address>          # the default thread count (below)
 ./good-miner-cli mine xmr 8 wallet <your address>        # exactly 8 threads
 ./good-miner-cli mine xmr 0 wallet <your address>        # every thread
 ./good-miner-cli no gpu mine xmr wallet <your address>   # CPU only, leave the cards alone
 ```
 
-By default the miner leaves one thread free so the machine stays usable. `cpu-threads <n>` before the command
-does the same as the number after the coin.
+By default the miner leaves one thread free so the machine stays usable. RandomX coins (Monero, Etica, Epic Cash
+and the others) pick their default from the CPU's cores and L3 cache instead, because each RandomX thread needs
+2 MB of cache to itself; the start-up line says how many threads and why. On a 16-core, 32-thread Xeon
+E5-2682 v4 that rule gave 6.46 kH/s against 3.41 kH/s for the old default (Etica, `util benchmark`, median of
+three runs each, 2026-12-03). `cpu-threads <n>` before the command does the same as the number after the coin.
+<!-- Source: util benchmark eti, three runs each way, Xeon E5-2682 v4, 2026-12-03. -->
 
 ## Getting full speed on RandomX
 

@@ -22,6 +22,22 @@ purpose it says why, and its exit code tells a script or a mining OS the same th
 
 Codes 81 to 83 are safety stops: the miner refuses to keep burning power on work the pool is not paying for.
 
+## A benchmark that ends without a reading
+
+`util benchmark <coin>` that gets no reading ends with one line naming the cause, `Benchmark failed [CAUSE]: ...`:
+
+| cause | meaning |
+| --- | --- |
+| `DATASET-TOO-BIG` | the coin's DAG or dataset does not fit in this card's memory; the line names the card and the size |
+| `UNSUPPORTED-GPU` | the card is too old for the miner (an NVIDIA card older than the GTX 10 series) |
+| `INIT-FAILED` | the card could not load or start the algorithm's kernels; the line gives the driver's error. Update the driver |
+| `POOL-UNREACHABLE` | the pool did not answer, so no work reached the cards |
+| `MINER-EXITED` | the mining process stopped early; the line says how and when |
+| `WINDOW` | no steady rate inside the measuring window |
+
+A long DAG or dataset build is announced and waited out; it does not count against the window.
+<!-- Source: the miner's benchmark code, read 2026-12-09. -->
+
 ## A card is missing from `list gpu`
 
 - **NVIDIA:** does `nvidia-smi` show it? If not, it is the driver or the hardware (riser, cable, power), not

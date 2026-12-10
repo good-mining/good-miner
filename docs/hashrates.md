@@ -64,6 +64,31 @@ worse. Your numbers are welcome: see the end of this page.
 | Ravencoin (RVN) | KawPow | 39.1 MH/s | 203 W | 2026-10-27 |
 | Pearl (PRL) | PearlHash | 67.6 to 68.0 TH/s | capped at 164 W | 2026-10-20 |
 
+### Rented cards (vast.ai, 2026-11-14)
+
+Pool runs on HeroMiners, release build 0.23.0, at whatever power limit each host allowed (not tuned by us). The
+hashrate is the median of the miner's own reading per card across the boxes rented; `n` is how many cards. Ranges
+are wide on the older cards because hosts cap power differently.
+
+| card | n (Pearl) | Pearl (PRL), PearlHash | n (Quantus) | Quantus (QTC), Quantus |
+| --- | --- | --- | --- | --- |
+| RTX 5090 | 3 | 300 TH/s | 1 | 1.51 GH/s |
+| RTX 5080 | 16 | 206 TH/s | 4 | 966 MH/s |
+| RTX 5070 Ti | 13 | 164 TH/s | 3 | 824 MH/s |
+| RTX 5070 | 8 | 113 TH/s | | |
+| RTX 5060 Ti | 6 | 84.3 TH/s | 2 | 419 MH/s |
+| RTX 5060 | 4 | 68.8 TH/s | 2 | 358 MH/s |
+| RTX 4060 Ti | 8 | 74.1 TH/s | 6 | 373 MH/s |
+| RTX 4060 | 3 | 52.6 TH/s | 2 | 257 MH/s |
+| RTX 3080 Ti | 8 | 81.6 TH/s | 4 | 477 MH/s |
+| RTX 3080 | 16 | 84.4 TH/s | 6 | 431 MH/s |
+| RTX 3070 Ti | 6 | 81.3 TH/s | 2 | 402 MH/s |
+| RTX 3070 | 16 | 60.9 TH/s | 10 | 323 MH/s |
+| RTX 3060 Ti | 5 | 39.6 TH/s | 5 | 233 MH/s |
+| RTX 3060 | 50 | 41.5 TH/s | 37 | 216 MH/s |
+| RTX A4000 | 8 | 44.1 TH/s | 6 | 284 MH/s |
+| A100 SXM4 40 GB | | | 1 | 336 MH/s (282 of 400 W) |
+
 ## Intel
 
 ### Arc integrated graphics, Core Ultra (Arrow Lake), Windows

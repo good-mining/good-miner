@@ -3,17 +3,23 @@
 Every coin here has had shares accepted by a real pool from good-miner. `good-miner-cli list coins` prints the
 list in your release, and `good-miner-cli coin show <ticker>` one coin's details.
 
-The pool shown is the coin's default in the coin list: a public pool we have mined on, not an endorsement and
-not ours. Use any pool you like with `url <host:port>`. Replace `<your address>` with your own wallet address.
+
+The pool shown is the coin's default in the coin list: a pool we have mined on, not an endorsement. Use any pool
+you like with `url <host:port>`. Replace `<your address>` with your own wallet address.
 
 A ticker that appears twice is one coin with two algorithms (or two coins sharing a ticker): add the
 algorithm name after the ticker, as shown.
+
+**NEB (Neural Engine Byte)** mines on NVIDIA and AMD cards. `mine neb solo wallet <your address>` mines solo
+through HeroMiners' solo mode instead of the pool. The first NEB run downloads NEB's 16 MB dataset file from NEB's
+own GitHub release into the miner's folder, checks its hash, and reuses it after that. NEB changed its proof of
+work at block 30,420 (2026-12-09); good-miner mines the new form, and says so if a pool sends anything else.
 
 ## GPU coins
 
 | coin | ticker | algorithm | default pool | command |
 | --- | --- | --- | --- | --- |
-| [Abelian](https://abelian.info) | ABEL | AbelHash | `fiona-service.abelian.info:27778` (TLS) | `mine abel wallet <your address>` |
+| [Abelian](https://abelian.info) | ABEL | AbelHash | `emily-service.abelian.info:27778` (TLS) | `mine abel wallet <your address>` |
 | [Aeternity](https://aeternity.com) | AE | CuckooAe | `ae.2miners.com:4040` | `mine ae wallet <your address>` |
 | [Alephium](https://alephium.org) | ALPH | Blake3Alephium | `us2.alephium.herominers.com:1221` | `mine alph wallet <your address>` |
 | [Beam](https://beam.mw) | BEAM | BeamHashIII | `us2.beam.herominers.com:1130` | `mine beam wallet <your address>` |
@@ -21,7 +27,8 @@ algorithm name after the ticker, as shown.
 | [Cryptix](https://github.com/cryptix-network) | CPAY | CryptixHash | `us.nushypool.com:40003` | `mine cpay wallet <your address>` |
 | [Decred](https://decred.org) | DCR | Blake3PoW | `decred.cedric-crispin.com:4494` | `mine dcr wallet <your address>` |
 | [Etica](https://www.eticaprotocol.org/) | EGAZ | Etchash | `egaz.etica-stats.org:8008` | `mine egaz wallet <your address>` |
-| [Epic Cash](https://epic.tech) | EPIC | EpicProgPow | `us.epicmine.io:3333` (TLS) | `mine epic algo epicprogpow wallet <your address>` |
+| [Epic Cash](https://epic.tech) | EPIC | EpicProgPow | `epic.good-pools.com:14001` (TLS) | `mine epic algo epicprogpow wallet <your address>` |
+| [Epic Cash](https://epic.tech) | EPIC | Cuckoo | `epic.good-pools.com:14001` (TLS) | `mine epic algo cuckoo wallet <your address>` |
 | [Ergo](https://ergoplatform.org) | ERG | Autolykos | `us2.ergo.herominers.com:1180` | `mine erg wallet <your address>` |
 | [Ethereum Classic](https://ethereumclassic.org) | ETC | Etchash | `us2.etc.herominers.com:1150` | `mine etc wallet <your address>` |
 | [Evrmore](https://evrmorecoin.org) | EVR | EvrProgPow | `us.evrpool.org:5010` | `mine evr wallet <your address>` |
@@ -33,9 +40,10 @@ algorithm name after the ticker, as shown.
 | [Parallax](https://parallaxchain.org) | LAX | XHash | `na.rplant.xyz:7159` | `mine lax wallet <your address>` |
 | [Meowcoin](https://meowcoin.com) | MEWC | MeowPow | `na.rplant.xyz:7120` | `mine mewc wallet <your address>` |
 | [MimbleWimbleCoin](https://www.mwc.mw) | MWC | Cuckatoo31 | `us-mwc.2miners.com:7575` | `mine mwc wallet <your address>` |
+| [Neural Engine Byte](https://github.com/SilasEigen/neb) | NEB | NebHash | `us2.neb.herominers.com:1120` | `mine neb wallet <your address>` |
 | [Neoxa](https://www.neoxa.net) | NEOX | KawPow | `na.rplant.xyz:7069` | `mine neox wallet <your address>` |
 | [Nexa](https://nexa.org/) | NEX | Nexapow | `us-nexa.2miners.com:5050` | `mine nex wallet <your address>` |
-| [Pearl](https://pearl.network) | PRL | PearlHash | `us2.pearl.herominers.com:1200` | `mine prl wallet <your address>` |
+| [Pearl](https://pearl.network) | PRL | PearlHash | `prl.good-pools.com:17019` | `mine prl wallet <your address>` |
 | [Qubitcoin](https://superquantum.io/qubitcoin) | QTC | Qhash | `ca.luckypool.io:8615` | `mine qtc algo qhash wallet <your address>` |
 | [Quantus Network](https://quantus.com) | QTC | Quantus | `us2.quantus.herominers.com:1155` | `mine qtc algo quantus wallet <your address>` |
 | [Ravencoin](https://ravencoin.org) | RVN | KawPow | `stratum.ravenminer.com:3838` | `mine rvn wallet <your address>` |
@@ -58,7 +66,7 @@ algorithm name after the ticker, as shown.
 | [AdventureCoin](https://adventurecoin.quest) | ADVC | YespowerADVC | `na.rplant.xyz:7149` | `mine advc wallet <your address>` |
 | [Babacoin](https://github.com/babacoinbbc/babacoin) | BBC | GhostRider | `na.rplant.xyz:7082` | `mine bbc wallet <your address>` |
 | [DERO](https://dero.io) | DERO | AstroBWTv3 | `fastpool.xyz:10300` (TLS) | `mine dero wallet <your address>` |
-| [Epic Cash](https://epic.tech) | EPIC | RandomX | `us.epicmine.io:3333` (TLS) | `mine epic algo randomx wallet <your address>` |
+| [Epic Cash](https://epic.tech) | EPIC | RandomX | `epic.good-pools.com:14001` (TLS) | `mine epic algo randomx wallet <your address>` |
 | [Etica](https://www.eticaprotocol.org/) | ETI | RandomX | `us.0xpool.io:3333` | `mine eti wallet <your address>` |
 | [Mytherra](https://github.com/MYT-Core/MYT) | MYT | RandomX | `eu.rplant.xyz:7061` | `mine myt wallet <your address>` |
 | [Quantum Resistant Ledger](https://www.theqrl.org/) | QRL | RandomX | `us2.qrl.herominers.com:1166` | `mine qrl wallet <your address>` |
@@ -76,7 +84,7 @@ algorithm name after the ticker, as shown.
 ## Notes
 
 - **Memory:** Ethash-family, KawPow-family and Cuckoo-family coins need several GB of GPU memory. The miner
-  tells you at start if a card cannot hold a coin's dataset.
+  tells you at start if a card cannot hold a coin's dataset, and leaves that card out instead of failing later.
 - **AMD and NVIDIA:** GPU coins run on both unless the release notes say otherwise.
 - **Intel:** experimental, and proven so far on Qubitcoin (qhash) only
   ([details](gpus-and-cooling.md#intel-graphics)).

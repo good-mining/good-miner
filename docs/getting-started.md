@@ -11,18 +11,19 @@ Prompt or PowerShell window opened in the miner's folder.
 | --- | --- |
 | A 64-bit x86 PC | Windows 10 or 11, or a current Linux |
 | A wallet address | for the coin you want to mine. Create it with the coin's own wallet or an exchange deposit address. The miner never creates or holds wallets. |
-| GPU drivers | **NVIDIA:** a current driver (the release notes give the minimum). **AMD:** current Adrenalin on Windows; on Linux the amdgpu driver with an OpenCL loader (`ocl-icd`), and ROCm's `hip-runtime-amd` for the fastest RX 9070 kernels. **Intel:** a current Intel graphics driver on Windows; Intel's OpenCL runtime on Linux. **CPU mining needs no driver.** |
+| GPU drivers | **NVIDIA:** a GTX 10-series card or newer, with a CUDA 12.9 or CUDA 13 driver (RTX 40 and RTX 50 cards will soon need CUDA 13). **AMD:** current Adrenalin on Windows; on Linux the amdgpu driver with an OpenCL loader (`ocl-icd`), and ROCm's `hip-runtime-amd` for the fastest RX 9070 kernels. **Intel:** a current Intel graphics driver on Windows; Intel's OpenCL runtime on Linux. **CPU mining needs no driver.** |
 | Room for the DAG | Ethash-family and KawPow-family coins need 4 to 8 GB of GPU memory; a few coins need more. The miner says so at start instead of failing later. |
 
 ## 2. Download and check
 
-1. On the [Releases](../../../releases/latest) page pick the archive for your system:
-   - `v3` if your CPU has AVX2 (Intel Haswell from 2013, AMD Ryzen, or newer). Most machines.
-   - `v2` for older CPUs, including the Celerons and Pentiums common in GPU rigs.
+1. On the [Releases](../../../releases/latest) page pick the archive for your system (Windows or Linux). One
+   download runs on any x86-64 CPU, including the Celerons and Pentiums common in GPU rigs, and uses AVX2 and
+   AVX-512 where the CPU has them.
+   <!-- OWNER: is 1.0 one download for every CPU (no separate v2 and v3)? -->
 2. Check the SHA-256 checksum against the one on the release page ([how](../SECURITY.md)). Do not skip this:
    fake miners are a common way to steal hashrate.
-3. Unpack it into a folder of its own and keep everything in that folder together. Beside the miner are the
-   GPU kernel compilers it loads at start; without them NVIDIA coins stop at once with exit code 84.
+3. Unpack it into a folder of its own and keep everything in that folder together.
+   <!-- OWNER: do the NVRTC files still ship in 1.0, and does `util nvrtc` stay in these docs? -->
 4. Linux: `chmod +x good-miner-cli`.
 
 ## 3. See what the miner sees
@@ -81,11 +82,13 @@ and `config set rvn url <host:port> wallet <address>` sets it without mining.
 
 In order, within the first minute or two:
 
-1. **The plan:** which cards and how many CPU threads will mine, the pool, and the developer fee for this
-   algorithm.
+1. **The plan:** which cards and how many CPU threads will mine, and the pool.
+   The first run also prints a short notice about the anonymous check-in
+   ([what it reports](../README.md#what-good-miner-reports)); `config set telemetry off` stops it.
 2. **Connection:** the pool accepts the login and sends the first job.
-3. **Preparation**, for some algorithms: building the DAG or dataset. One to two minutes on Ethash and KawPow
-   coins, a few seconds on most others.
+3. **Preparation**, for some algorithms: building the DAG or dataset, with a line when it starts and when it is
+   done. One to two minutes on Ethash and KawPow coins, a few seconds on most others. It is always built at the
+   card's stock memory clock. The first NEB run also downloads NEB's 16 MB dataset file once.
 4. **Hashrate lines** per device, and **shares**: `accepted` is what you are paid for. The first accepted
    share can take from seconds to several minutes, depending on the pool's difficulty.
 
@@ -103,7 +106,11 @@ seconds it needs rather than closing the window.
   every time.
 - **Web dashboard:** open `http://localhost:4040` in a browser on the mining machine. To use a phone, run
   `./good-miner-cli util pair` and follow what it prints ([dashboard](dashboard.md)).
-- **Log file:** `logs/good-miner.log.<date>` in the miner's folder. Attach it to any bug report.
+- **Log file:** `logs/good-miner.log.<date>` in the miner's folder. Attach it to any bug report. The log is
+  always in English, whatever language the console uses.
+- **Language:** the console follows your system's language. `config set language <code>` picks one (for
+  example `de`, `es`, `ru`), `config set language en` keeps English. Translations are machine drafts; safety
+  messages stay in English.
 
 ## 8. Keep it running
 

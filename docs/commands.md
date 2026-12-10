@@ -19,8 +19,8 @@ The miner's own `help` is always right for the build you have; this page is the 
 | `list` | look at things: `coins`, `gpu`, `cpu`, `algorithms`, `coin <ticker>`, `algorithm <name>`, `wallets`, `pools`, `tuning`, `network <coin>`, `market` |
 | `coin` | `coin show <ticker>`, `coin list` |
 | `config` | saved settings: per coin (pool, wallet, worker, threads) and for this machine (cards, UI, power price) |
-| `device` | `device list`; `device amd-restore` puts AMD cards back on factory tuning |
-| `stats` | `stats hashrates` (your benchmarks), `stats blocks`, `stats fee` |
+| `device` | `device list`; `device amd-restore` puts AMD cards back on factory tuning; `device amd-oc` reads and sets an AMD card's core offset, power limit and undervolt |
+| `stats` | `stats hashrates` (your benchmarks), `stats blocks` |
 | `db` | `db import <file>` and `db export <file>`: your coin list as CSV or JSON ([how](coin-lists.md)) |
 | `util` | tools: `benchmark <coin>`, `profit`, `pair`, `api`, `probe <host:port>`, `validate-pool <url>`, `nvrtc`, `hiprtc`, `oc-autotune`, `trace`, `dump` |
 | `version` | the build you have |
@@ -122,6 +122,9 @@ For this machine, on every run:
 | `config set kwh 0.18` | your electricity price, for profit figures |
 | `config set gpu-watts <W>`, `cpu-watts <W>` | the rig's real power draw, for profit figures |
 | `config set amd-governor`, `amd-junction-target <C>` | AMD junction governor (Linux) |
+| `config set amd-core off` | keep every AMD card at stock core clock, power and voltage (no RX 9070 NEB profile) |
+| `config set telemetry off` | send no anonymous check-in ([what it reports](../README.md#what-good-miner-reports)) |
+| `config set language <code>` | the console's language, e.g. `de`; `en` for English |
 | `config cpu disable msr` / `hugepages` | never use them |
 
 `config show <word>` shows one, `config clear <word>` undoes it.

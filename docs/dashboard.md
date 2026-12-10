@@ -18,6 +18,10 @@ days. If the dashboard answers on the mining machine only, the same command says
 **Without mining:** `./good-miner-cli util api` serves the dashboard and the history from the miner's database
 when no miner is running. Beside a running miner give it another port: `util api 4041`.
 
+**Language:** the dashboard follows the browser's language; Settings has a Language section to pick another.
+Arabic, Persian and Hebrew are laid out right to left. The translations are machine drafts no native speaker has
+checked yet.
+
 Ports: 4040 is the rig's dashboard. Each miner instance also serves its own API on the first free port from
 4041 (`api-port <n>` to choose).
 

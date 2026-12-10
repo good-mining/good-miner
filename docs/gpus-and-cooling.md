@@ -34,7 +34,8 @@ the newest hardware path and the least tested.
 - **Discrete Arc cards** should work the same way. We have not had one to test, so we do not claim it.
 - An integrated GPU shares the system's memory and power with the CPU: expect modest rates, and expect CPU
   mining on the same machine to slow it down. It is opt-in for that reason (`igpu`).
-- The miner does not control fans or clocks on Intel GPUs.
+- The miner does not set fans or clocks on Intel GPUs. On a discrete Arc it reads the temperature while mining
+  and pauses the card at the temperature limit, like any other card; the card's own fan curve does the cooling.
 - If an algorithm fails or gets its shares rejected on your Intel GPU, please report it with the log.
 
 ## Two coins on one rig
@@ -56,9 +57,11 @@ Always on, no setup:
 | Pause a GPU that stays too hot | 90 C | `temp-limit <C>` |
 | Resume it once cooled | 78 C | `temp-resume <C>` |
 | Pause CPU mining | 110 C | `cpu-temp-limit <C>` |
+| Pause a GPU whose fan has stopped | at 70 C or more with the fan reading 0 for a minute | always on |
 
 A card that reports its own shutdown temperature is also paused 10 C short of it. A paused card resumes by
-itself; the rest of the rig keeps mining.
+itself; the rest of the rig keeps mining. A card paused for a stopped fan is named on the console, in the log and
+on the dashboard, and mines again only once its fan turns and it is back under `temp-resume`.
 
 ## Fans
 
@@ -72,7 +75,8 @@ On Linux, fan and clock control need root.
 
 ## Overclock
 
-The miner changes a card's clocks or power only in two cases: you asked, or the one-time memory tune.
+The miner changes a card's clocks or power only in three cases: you asked, the one-time memory tune (NVIDIA), or
+a tested core profile for one card and coin (today only the RX 9070 on NEB).
 
 - **Memory tune (NVIDIA).** The first time a card mines an algorithm that benefits from faster memory, the
   miner searches for that card's best memory offset: the fastest setting that still has an error-free setting
@@ -82,6 +86,15 @@ The miner changes a card's clocks or power only in two cases: you asked, or the 
   - `no octune` skips the search (stored settings still apply).
   - `no oc` applies no overclock at all.
   - `util oc-autotune` runs the search on demand.
+  - DAGs, datasets and tables are always written at the card's stock memory clock; the stored offset comes back
+    once the DAG is built and checked. A memory overclock tuned for mining no longer spoils a KawPow or ProgPoW DAG.
+- **AMD core profile (RX 9070 on NEB).** While mining NEB, the miner applies the RX 9070's tested core profile
+  (core +0 MHz, power +10 %, voltage -75 mV), reads it back to check that it took, and puts the card back to stock
+  when mining stops or switches coin. Every other AMD card and coin stays at stock. `config set amd-core off`
+  keeps every AMD card at stock; `config clear amd-core` turns the profile back on.
+- **`device amd-oc`** reads an AMD card's core clock offset, power limit and voltage offset, and can set them by
+  hand (`good-miner-cli help device` lists its words). It only undervolts, never touches the memory clock, and
+  puts the card back when it ends.
 - **AMD power and junction (Linux).** `amd-governor` (or `config set amd-governor`) steers each AMD card's
   power cap to hold a junction temperature; `config set amd-junction-target 92` sets the target.
   `undervolt <mV>` (0 to 250) applies for the session, with the governor only.
@@ -93,3 +106,13 @@ over the same card.
 
 8 GB cards are supported. Where a coin's dataset has outgrown 8 GB, the miner says so at start and names the
 cards it leaves out; it does not start and then fail.
+
+## Older NVIDIA cards
+
+good-miner needs the GTX 10 series or newer. Every CUDA kernel ships precompiled for each generation from the
+GTX 10 series to the RTX 50 series, so a card starts mining without waiting for the driver to compile, and the
+miner keeps compiled kernels off your disk. An older card (GTX 900 series and before) is left out with one line
+saying so.
+
+good-miner supports CUDA 12.9 and CUDA 13 drivers today. RTX 40 and RTX 50 cards (Ada and newer) will soon move to
+CUDA 13 only.
