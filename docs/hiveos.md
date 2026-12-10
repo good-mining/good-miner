@@ -3,8 +3,8 @@
 good-miner runs on HiveOS as a custom miner. Each release carries a HiveOS package (`good-miner-<version>.tar.gz`
 with the `h-*.sh` scripts).
 
-> **Status (December 2026):** the HiveOS package is built, and the miner runs on Linux on our own rigs and on rented
-> machines. Its first run on a HiveOS rig, with a flight sheet, is still to come; until then treat these steps as
+> **Status (December 2026):** the HiveOS package is built, and the miner runs on Linux.
+> Its first run on a HiveOS rig, with a flight sheet, is still to come; until then treat these steps as
 > the plan, and tell us how they go.
 <!-- OWNER: update this line after the first run on a HiveOS rig. -->
 

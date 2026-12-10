@@ -64,11 +64,11 @@ worse. Your numbers are welcome: see the end of this page.
 | Ravencoin (RVN) | KawPow | 39.1 MH/s | 203 W | 2026-10-27 |
 | Pearl (PRL) | PearlHash | 67.6 to 68.0 TH/s | capped at 164 W | 2026-10-20 |
 
-### Rented cards (vast.ai, 2026-11-14)
+### More cards (2026-11-14)
 
-Pool runs on HeroMiners, release build 0.23.0, at whatever power limit each host allowed (not tuned by us). The
-hashrate is the median of the miner's own reading per card across the boxes rented; `n` is how many cards. Ranges
-are wide on the older cards because hosts cap power differently.
+Pool runs on HeroMiners, release build 0.23.0, at each card's own power limit (not tuned by us). The
+hashrate is the median of the miner's own reading per card; `n` is how many cards were measured. Ranges
+are wide on the older cards because their power limits differ.
 
 | card | n (Pearl) | Pearl (PRL), PearlHash | n (Quantus) | Quantus (QTC), Quantus |
 | --- | --- | --- | --- | --- |
@@ -107,7 +107,7 @@ are wide on the older cards because hosts cap power differently.
 ## More to come
 
 This table is short because we print only what we measured on that exact card. We are filling it in coin by
-coin for the cards on our own rig (RTX 3070, RTX 5060 Ti, RTX 5070, RX 9070), Intel graphics, and cards we rent.
+coin for the RTX 3070, RTX 5060 Ti, RTX 5070, RX 9070, Intel graphics and more cards.
 
 ## Add your card
 
