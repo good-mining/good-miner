@@ -68,19 +68,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <body>
 <header><div class="wrap">
   <a class="brand" href="/"><img src="img/favicon.svg" width="30" height="30" alt="">good-miner</a>
-  <nav><a href="#why">Why</a><a href="#start">Quick start</a><a href="#numbers">Hashrates</a><a href="#fee">Fee</a><a href="https://github.com/good-mining/good-miner">GitHub</a></nav>
+  <nav><a href="#why">Why</a><a href="#new">What's new</a><a href="#start">Quick start</a><a href="#numbers">Hashrates</a><a href="#royalty">Royalty</a><a href="https://github.com/good-mining/good-miner">GitHub</a></nav>
 </div></header>
 
 <main>
 <div class="wrap hero">
-  <div class="tag">Public beta in preparation</div>
+  <a class="tag" href="https://preview.good-miner.com/">good-miner preview is available</a>
   <h1>One miner <span>good</span> for the whole rig</h1>
   <p class="lead">good-miner is written from scratch in Rust. One program mines on NVIDIA, AMD and Intel graphics and on CPUs, picks the most profitable coin for your hardware, and puts a dashboard in your pocket.</p>
   <div class="cta">
     <a class="btn primary" href="https://github.com/good-mining/good-miner">Documentation on GitHub</a>
     <a class="btn ghost" href="https://github.com/good-mining/good-miner/releases">Releases</a>
   </div>
-  <p class="note">The first public beta download is being prepared. Watch the repository to hear when it lands.</p>
+  <p class="note">Download the preview for Windows and Linux at <a href="https://preview.good-miner.com/">preview.good-miner.com</a>.</p>
   <div class="phones">
     <figure><img src="img/dashboard-board.png" width="780" height="1688" alt="Profit board on a phone: the coins this rig would earn most on, with the auto pick"><figcaption>Profit board and the auto pick</figcaption></figure>
     <figure><img src="img/dashboard-rig.png" width="780" height="1688" alt="Rig view on a phone: hashrate, shares, pool and estimated earnings per coin"><figcaption>The rig, live</figcaption></figure>
@@ -95,9 +95,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="card"><h3>It picks the coin for you</h3><p><code>mine auto</code> ranks every coin by what your cards measured, the coin's live network figures and price, and your power cost. It mines the best one and switches when the ranking changes.</p></div>
     <div class="card"><h3>One program, every device</h3><p>NVIDIA, AMD, Intel and CPU together. Different coins on different cards, a CPU coin beside a GPU coin, all on one dashboard.</p></div>
     <div class="card"><h3>A dashboard in your pocket</h3><p>Built in. No account, no cloud. Pair your phone with a six-digit code and watch, stop or switch from anywhere on your network.</p></div>
-    <div class="card"><h3>It looks after the hardware</h3><p>Temperature guards per card, a watcher that restarts a crashed miner and stops one that is sending bad work, fans and clocks put back on exit.</p></div>
-    <div class="card"><h3>Runs the new cards</h3><p>RTX 50-series and RX 9070 are first-class, including on Linux. Experimental Intel SPIR-V support for Arc graphics.</p></div>
-    <div class="card"><h3>A fee you can read</h3><p>Published per algorithm, between 0.65 % and 1.5 %, and printed by the miner itself. No surprises.</p></div>
+    <div class="card"><h3>It looks after the hardware</h3><p>Temperature and stopped-fan guards per card, a watcher that restarts a crashed miner and stops one that is sending bad work, fans and clocks put back on exit.</p></div>
+    <div class="card"><h3>From GTX 10 to RTX 50</h3><p>Every NVIDIA card from the GTX 10 series to the RTX 50 series, AMD's RX 9070 as a first-class card, on Windows and Linux. Experimental Intel SPIR-V support for Arc graphics.</p></div>
+    <div class="card"><h3>A royalty per algorithm</h3><p>From 0.65 % to 1.5 %, depending on the algorithm. <a href="#royalty">The table</a> lists each one.</p></div>
+  </div>
+</div></section>
+
+<section id="new"><div class="wrap">
+  <h2>What's new</h2>
+  <p class="sub">What good-miner gained since this page went up in November, up to December 2026.</p>
+  <div class="grid">
+    <div class="card"><h3>NEB, pool and solo</h3><p>Neural Engine Byte mines on NVIDIA and AMD cards: <code>mine neb</code> on HeroMiners' pool, <code>mine neb solo</code> through its solo mode. good-miner mines the new jobs NEB has used since its block 30,420 fork, and says so plainly if a pool sends anything else.</p></div>
+    <div class="card"><h3>Ready-made NVIDIA kernels</h3><p>Kernels ship precompiled for every NVIDIA generation from the GTX 10 series to the RTX 50 series, so a card starts mining without waiting for the driver to compile, and the miner keeps compiled kernels off your disk. good-miner supports CUDA 12.9 and CUDA 13 drivers today; RTX 40 and RTX 50 cards (Ada and newer) will soon move to CUDA 13 only.</p></div>
+    <div class="card"><h3>RX 9070 tuned for NEB</h3><p>On NEB the miner applies the RX 9070's tested core profile (core +0 MHz, power +10 %, voltage &minus;75 mV), checks that it took, and puts the card back to stock when mining stops or switches coin. Every other card and coin stays at stock. <code>config set amd-core off</code> keeps the 9070 at stock too.</p></div>
+    <div class="card"><h3>AMD clocks by hand</h3><p><code>device amd-oc</code> reads an AMD card's core clock offset, power limit and voltage offset, and can set them. It only undervolts, never touches the memory clock, and puts the card back when it ends.</p></div>
+    <div class="card"><h3>KawPow on tuned NVIDIA cards</h3><p>A memory overclock no longer spoils a DAG. Every DAG, dataset and table is now written at stock memory clock, and the card's tuned offset comes back once it is built and checked. KawPow and ProgPoW coins mine again on tuned cards.</p></div>
+    <div class="card"><h3>It tells you why</h3><p>An NVIDIA card older than the GTX 10 series, or a card too small for a coin's dataset, is left out with one line saying so. A benchmark that gets no reading ends with its cause, such as <code>DATASET-TOO-BIG</code> or <code>POOL-UNREACHABLE</code>, and long DAG builds are announced and waited out.</p></div>
+    <div class="card"><h3>Fan-failure guard</h3><p>A loaded card at 70 &deg;C or more whose fan reads 0 for a minute is paused and reported. It mines again once its fan turns and it has cooled down.</p></div>
+    <!-- Source: util benchmark eti, three runs each way, Xeon E5-2682 v4, 2026-12-03. -->
+    <div class="card"><h3>Faster RandomX by default</h3><p>The default thread count now follows the CPU's cores and L3 cache: 6.46 kH/s instead of 3.41 kH/s on a 16-core, 32-thread Xeon E5-2682 v4 (Etica, median of three, 2026-12-03). Intel Sapphire Rapids Xeons no longer crash, and identical PCs mining to one address no longer send the same shares.</p></div>
+    <div class="card"><h3>In your language</h3><p>The console and the dashboard speak 37 languages. The miner follows your system's language, <code>config set language de</code> picks one, and the dashboard has a Language picker in Settings. The translations are machine drafts no native speaker has checked yet; safety messages stay in English until a person translates them.</p></div>
   </div>
 </div></section>
 
@@ -105,9 +122,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div>
     <h2>Quick start</h2>
     <p class="sub">Plain words, no dashes. Give a coin and your own wallet address.</p>
-    <p><a href="https://github.com/good-mining/good-miner/blob/main/docs/getting-started.md">Getting started</a> walks through it from download to the first accepted share. <a href="https://github.com/good-mining/good-miner/blob/main/docs/coins.md">Coins</a> has a ready command line for each of the 54 coins.</p>
+    <p><a href="https://github.com/good-mining/good-miner/blob/main/docs/getting-started.md">Getting started</a> walks through it from download to the first accepted share. <a href="https://github.com/good-mining/good-miner/blob/main/docs/coins.md">Coins</a> has a ready command line for each of the 56 coins and algorithms.</p>
     <p>
-      <span class="pill">RVN</span><span class="pill">XMR</span><span class="pill">PRL</span><span class="pill">QTC</span><span class="pill">CFX</span><span class="pill">ETC</span><span class="pill">ERG</span><span class="pill">ALPH</span><span class="pill">NEX</span><span class="pill">GRIN</span><span class="pill">ZEPH</span><span class="pill">XEL</span><span class="pill">+42 more</span>
+      <span class="pill">RVN</span><span class="pill">XMR</span><span class="pill">PRL</span><span class="pill">QTC</span><span class="pill">CFX</span><span class="pill">ETC</span><span class="pill">ERG</span><span class="pill">ALPH</span><span class="pill">NEX</span><span class="pill">GRIN</span><span class="pill">ZEPH</span><span class="pill">XEL</span><span class="pill">NEB</span><span class="pill">+43 more</span>
     </p>
   </div>
   <pre><span class="c"># mine a coin</span>
@@ -116,12 +133,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <span class="c"># choose the pool yourself</span>
 <span class="p">$</span> good-miner-cli mine rvn url stratum.ravenminer.com:3838 wallet &lt;your address&gt; pass x
 
+<span class="c"># mine solo (NEB, through HeroMiners' solo mode)</span>
+<span class="p">$</span> good-miner-cli mine neb solo wallet &lt;your address&gt;
+
 <span class="c"># let it choose the most profitable coin</span>
 <span class="p">$</span> good-miner-cli util benchmark rvn
 <span class="p">$</span> good-miner-cli config set kwh 0.18
 <span class="p">$</span> good-miner-cli mine auto
 
 <span class="c"># pair your phone with the dashboard</span>
+<span class="p">$</span> good-miner-cli config set lan
 <span class="p">$</span> good-miner-cli util pair</pre>
 </div></section>
 
@@ -137,24 +158,52 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <tr><td>RTX 5060 Ti</td><td>Nexa (NexaPow)</td><td class="n">82.4 MH/s</td><td>Rigel 1.23.2: 105.2 MH/s</td><td class="n">2026-10-29</td></tr>
   </table></div>
   <p class="note">More cards, from Intel integrated graphics to the RTX 4090, RTX 5090 and H100: <a href="https://github.com/good-mining/good-miner/blob/main/docs/hashrates.md">the hashrates page</a>.</p>
+  <!-- OWNER: add a NEB row once it is measured beside another miner on the same card? -->
 </div></section>
 
-<section id="fee"><div class="wrap two">
+<section id="royalty"><div class="wrap two">
   <div>
-    <h2>The developer fee</h2>
-    <p class="sub">good-miner is free to use. It pays for its development with a fee: for a small part of the time it mines for us instead of you.</p>
-    <p>The rate depends on the algorithm and is fixed in each release. <code>good-miner-cli list algorithms</code> prints it for the copy you run.</p>
-    <p>The source is closed, because an open miner's fee is removed within a day. In exchange: checksums and a changelog for every release, a published fee, and public answers on GitHub.</p>
+    <h2>The royalty</h2>
+    <p class="sub">The royalty depends on the algorithm.</p>
   </div>
+  <!-- Source: the miner's per-algorithm rates, read 2026-12-09. -->
   <div class="tablewrap"><table>
-    <tr><th>Algorithms</th><th>Fee</th></tr>
-    <tr><td>Ethash, Etchash</td><td class="n">0.65 %</td></tr>
-    <tr><td>kHeavyHash family, Alephium</td><td class="n">0.75 %</td></tr>
-    <tr><td>RandomX, CryptoNight, Yespower, KawPow / ProgPoW, FishHash, BLAKE3 (Decred)</td><td class="n">0.85 %</td></tr>
+    <tr><th>Algorithms</th><th>Royalty</th></tr>
+    <tr><td>Ethash, Etchash, XHash, Ubqhash</td><td class="n">0.65 %</td></tr>
+    <tr><td>kHeavyHash, CryptixHash, PyrinHash, SpectreX, AstrixHash, BLAKE3 (Alephium)</td><td class="n">0.75 %</td></tr>
+    <tr><td>RandomX (every variant), GhostRider, AstroBWTv3, VerusHash, Yespower (every variant), CryptoNight (every variant), KawPow, MeowPow, ProgPoW (every variant: ProgPowZ, FiroPow, EvrProgPow, EpicProgPow, Sero, Telestai), FishHash, KarlsenHash, BLAKE3 (Decred)</td><td class="n">0.85 %</td></tr>
     <tr><td>NexaPow, PearlHash, Quantus</td><td class="n">1.25 %</td></tr>
-    <tr><td>Cuckoo family, Octopus</td><td class="n">1.5 %</td></tr>
-    <tr><td>Everything else</td><td class="n">1 %</td></tr>
+    <tr><td>Cuckoo family (Cuckatoo31, Cuckatoo32, Cuckaroo, CuckooAe, Epic Cash's Cuckoo), Octopus</td><td class="n">1.5 %</td></tr>
+    <tr><td>Autolykos, Verthash, BeamHash, AbelHash, Equihash (every variant), HooHash, WalaHash, Janushash, Qhash, RinHash, XelisHash, SHA-3X, Blake2b (XBT), NebHash, and every other algorithm</td><td class="n">1 %</td></tr>
   </table></div>
+</div></section>
+
+<!-- OWNER: the check-in wording is on your 12-30 review. -->
+<section id="checkin"><div class="wrap two">
+  <div>
+    <h2>What good-miner reports</h2>
+    <p class="sub">An anonymous check-in, and one word to turn it off.</p>
+    <p>At the start of a run, then about once an hour, and when it stops, good-miner sends an anonymous report to schedule.good-miner.com: a random tag made on this machine (not tied to you or your hardware), the version, the operating system, CPU and GPU models, the CPU's cores, threads, L3 cache, instruction-set level, features and clock, the coin, algorithm, pool host and port, hashrate, share counts, restarts and error counts.</p>
+    <p>Never your wallet, worker name, password, hostname or files. The server sees your IP address and does not store it; it records the country your connection comes from, never your address.</p>
+  </div>
+  <pre><span class="c"># stop the check-in on this machine</span>
+<span class="p">$</span> good-miner-cli config set telemetry off
+
+<span class="c"># turn it back on</span>
+<span class="p">$</span> good-miner-cli config clear telemetry</pre>
+</div></section>
+
+<section id="platforms"><div class="wrap">
+  <h2>Where it runs</h2>
+  <p class="sub">One 64-bit x86 program for each system. It runs on any x86-64 CPU and uses AVX2 and AVX-512 where the CPU has them.</p>
+  <!-- OWNER: is 1.0 one download for every CPU (no separate v2 and v3)? -->
+  <div class="tablewrap"><table>
+    <tr><th>System</th><th>Graphics</th><th>Status</th></tr>
+    <tr><td>Windows 10 and 11, 64-bit</td><td>NVIDIA through CUDA, AMD through OpenCL, Intel through OpenCL (SPIR-V)</td><td>Preview, a free download (build 6204, 2026-12-09). Mines around the clock on our own rig.</td></tr>
+    <tr><td>Linux, 64-bit (glibc 2.30 or newer)</td><td>AMD and Intel through OpenCL</td><td>Preview, in the same download. NVIDIA on Linux is not in the preview yet.</td></tr>
+    <tr><td>HiveOS</td><td>as Linux</td><td>The custom-miner package is built; its first run on a HiveOS rig is still to come.</td></tr>
+  </table></div>
+  <p class="note">NVIDIA cards need the GTX 10 series or newer and a CUDA 12.9 or CUDA 13 driver; RTX 40 and RTX 50 cards will soon move to CUDA 13 only. AMD and Intel cards need their vendor's current driver with OpenCL. The miner needs no installer: unpack it and keep the files together.</p>
 </div></section>
 </main>
 
